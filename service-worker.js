@@ -1,4 +1,4 @@
-const CACHE = 'octavo-cielo-v6'; // v6: excluye workers.dev del caché
+const CACHE = 'octavo-cielo-v7'; // v7: actualización de precios
 const ASSETS = [
   '/octavo-cielo-electiva.html',
   '/manifest.json',
