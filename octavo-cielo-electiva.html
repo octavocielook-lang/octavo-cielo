@@ -10,7 +10,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#080c1a">
+<meta name="theme-color" content="#22204b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Octavo Cielo">
@@ -711,6 +711,46 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad" async defer></script>
+<style>
+
+:root{--ink:#22204b;--paper:#efedf8;--accent:#524692;--dark:#18182f}
+body,body *{font-family:Arial,sans-serif!important;font-style:normal!important}
+body::before,.stars{display:none}
+a:focus-visible,button:focus-visible{outline:3px solid #9575ee;outline-offset:2px}
+
+:root{--midnight:#18182f;--deep:#22204b;--surface:#29264f;--card:#34315b;--border:#ffffff32;--border-bright:#beb5e5;--gold:#e2dbff;--gold-light:white;--gold-dim:#ffffff15;--silver:#eeeaff;--silver-dim:#d5ceee;--text:#f7f5ff;--text-dim:#d5d1e7;--accent-green:#89d6b2;--accent-red:#ffa5af}
+.app{height:100dvh;grid-template-rows:68px minmax(0,1fr) 42px;grid-template-columns:245px minmax(0,1fr) 230px}
+.header{background:var(--paper);color:var(--ink);border-bottom:1px solid #22204b40}
+.logo,.app-title{color:inherit;text-decoration:none;font-size:1.35rem;letter-spacing:-.055em;font-weight:bold;text-transform:none}
+.app-title span,.header-time{font-size:.86rem;font-weight:400;color:var(--ink);letter-spacing:0}
+.new-chat-btn,.new-chat-btn:hover{background:var(--ink);color:white;border:0;border-radius:40px;padding:10px 14px;letter-spacing:.04em}
+.panel-sky,.panel-summary{background:var(--ink);min-height:0}
+.section-title,.score-label,.window-title{font-weight:bold;letter-spacing:-.03em;text-transform:none;font-size:1.1rem}
+.planet-name,.factor-text,.moon-detail,.score-desc,.window-item{font-size:.84rem;line-height:1.45}
+.panel-chat{min-height:0;min-width:0;background:var(--paper);--text:var(--ink);--silver:var(--ink);--text-dim:#554f73;--gold:#524692;--gold-light:#352877;--border:#22204b33;--border-bright:#524692;--accent-red:#a02246;color:var(--ink)}
+.chat-messages,.chat-input-area{background:transparent}
+.msg.ai .msg-bubble,.chat-textarea,.quick-btn,.paywall-code-input{background:white;color:var(--ink)}
+.msg.user .msg-bubble,.send-btn,.paywall-btn,.paywall-code-btn,.quick-btn:hover,.paywall-code-btn:hover{background:var(--ink);color:white}
+.msg.user .msg-bubble *{color:white}
+.msg-bubble{font-size:1rem;line-height:1.6;overflow-wrap:anywhere}
+.msg-bubble strong{font-weight:bold}
+.msg-avatar.ai,.msg-avatar.user{background:var(--ink);color:white}
+.chat-textarea{font-size:16px;min-width:0}
+.quick-prompts{min-width:0}
+.quick-btn{border-radius:30px;font-size:.8rem}
+.paywall{background:var(--paper);overflow:auto;justify-content:safe center}
+.paywall-code-error{color:#a02246}
+.mini{grid-column:1/-1;grid-row:3;display:flex;justify-content:center;align-items:center;gap:3vw;background:var(--dark)}
+.mini a{font-size:.82rem;color:var(--paper);text-decoration:none}
+.mini a:hover,.logo:hover{text-decoration:underline}
+@media(max-width:900px){
+.app{grid-template-columns:minmax(0,1fr);grid-template-rows:52px minmax(0,1fr) 60px 34px}
+.app-title span{display:none}.app-title,.logo{font-size:1.05rem}
+.mini{grid-row:4;gap:4vw}.mini a{font-size:.74rem}
+.bottom-tabs{background:var(--ink)}.new-chat-btn{padding:6px 12px}
+}
+
+</style>
 </head>
 <body>
  <!-- Google Tag Manager (noscript) -->
@@ -725,7 +765,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- Header -->
   <header class="header">
-    <div class="logo">Octavo Cielo <span>✦ Astrología Electiva</span></div>
+    <a class="logo" href="index.html">Octavo Cielo</a><strong class="app-title">El Oráculo <span>· Astrología Electiva</span></strong>
     <div style="display:flex;align-items:center;gap:12px">
       <div class="header-time" id="headerTime"></div>
       <button class="new-chat-btn" onclick="newChat()" title="Nueva consulta">↺ <span>NUEVA CONSULTA</span></button>
@@ -818,7 +858,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="input-row">
         <textarea class="chat-textarea" id="chatInput" placeholder="Preguntá sobre el mejor momento para..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
-        <button class="send-btn" id="sendBtn" onclick="sendMessage()">↑</button>
+        <button aria-label="Enviar consulta" class="send-btn" id="sendBtn" onclick="sendMessage()">↑</button>
       </div>
     </div>
   </main>
@@ -844,7 +884,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
   </aside>
-
+<footer class="mini"><a href="index.html">Inicio</a><a href="index.html#servicios">Servicios</a><a href="index.html#reservar">Reservas</a><a href="privacidad.html">Privacidad</a></footer>
 </div>
 
 <script>
