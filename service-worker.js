@@ -29,7 +29,7 @@ self.addEventListener('fetch', e => {
   if (e.request.url.includes('anthropic.com') || e.request.url.includes('netlify/functions') || e.request.url.includes('workers.dev') || e.request.url.includes('challenges.cloudflare.com')) {
     return;
   }
-  e.respondWith(
-    caches.match(e.request).then(cached => cached || fetch(e.request))
+   e.respondWith(
+    fetch(e.request).catch(() => caches.match(e.request))
   );
 });
